@@ -7,6 +7,7 @@ from typing_extensions import Required, TypedDict
 
 from .task_spec_param import TaskSpecParam
 from .shared_params.source_policy import SourcePolicy
+from .shared_params.location_param import LocationParam
 
 __all__ = ["TaskRunCreateParams"]
 
@@ -29,6 +30,13 @@ class TaskRunCreateParams(TypedDict, total=False):
     """Source policy for web search results.
 
     This policy governs which sources are allowed/disallowed in results.
+    """
+
+    location: Optional[LocationParam]
+    """Geographic location information for the task run.
+
+    Location tags provide context about the geographic location associated with
+    the task run. This can help with location-specific processing, filtering, or routing.
     """
 
     task_spec: Optional[TaskSpecParam]

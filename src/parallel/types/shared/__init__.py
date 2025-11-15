@@ -3,4 +3,5 @@
 from .warning import Warning as Warning
 from .error_object import ErrorObject as ErrorObject
 from .source_policy import SourcePolicy as SourcePolicy
+from .location import Location as Location
 from .error_response import ErrorResponse as ErrorResponse

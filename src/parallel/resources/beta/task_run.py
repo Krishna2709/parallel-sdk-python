@@ -27,6 +27,7 @@ from ...types.beta.mcp_server_param import McpServerParam
 from ...types.beta.parallel_beta_param import ParallelBetaParam
 from ...types.beta.beta_task_run_result import BetaTaskRunResult
 from ...types.shared_params.source_policy import SourcePolicy
+from ...types.shared_params.location_param import LocationParam
 from ...types.beta.task_run_events_response import TaskRunEventsResponse
 
 __all__ = ["TaskRunResource", "AsyncTaskRunResource"]
@@ -61,6 +62,7 @@ class TaskRunResource(SyncAPIResource):
         mcp_servers: Optional[Iterable[McpServerParam]] | Omit = omit,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
         source_policy: Optional[SourcePolicy] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         task_spec: Optional[TaskSpecParam] | Omit = omit,
         webhook: Optional[WebhookParam] | Omit = omit,
         betas: List[ParallelBetaParam] | Omit = omit,
@@ -103,6 +105,11 @@ class TaskRunResource(SyncAPIResource):
 
               This policy governs which sources are allowed/disallowed in results.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           task_spec: Specification for a task.
 
               Auto output schemas can be specified by setting `output_schema={"type":"auto"}`.
@@ -143,6 +150,7 @@ class TaskRunResource(SyncAPIResource):
                     "mcp_servers": mcp_servers,
                     "metadata": metadata,
                     "source_policy": source_policy,
+                    "location": location,
                     "task_spec": task_spec,
                     "webhook": webhook,
                 },
@@ -279,6 +287,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
         mcp_servers: Optional[Iterable[McpServerParam]] | Omit = omit,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
         source_policy: Optional[SourcePolicy] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         task_spec: Optional[TaskSpecParam] | Omit = omit,
         webhook: Optional[WebhookParam] | Omit = omit,
         betas: List[ParallelBetaParam] | Omit = omit,
@@ -321,6 +330,11 @@ class AsyncTaskRunResource(AsyncAPIResource):
 
               This policy governs which sources are allowed/disallowed in results.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           task_spec: Specification for a task.
 
               Auto output schemas can be specified by setting `output_schema={"type":"auto"}`.
@@ -361,6 +375,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
                     "mcp_servers": mcp_servers,
                     "metadata": metadata,
                     "source_policy": source_policy,
+                    "location": location,
                     "task_spec": task_spec,
                     "webhook": webhook,
                 },

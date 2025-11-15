@@ -32,6 +32,7 @@ from ..lib._parsing._task_run_result import (
     task_run_result_parser,
 )
 from ..types.shared_params.source_policy import SourcePolicy
+from ..types.shared_params.location_param import LocationParam
 
 __all__ = ["TaskRunResource", "AsyncTaskRunResource"]
 
@@ -63,6 +64,7 @@ class TaskRunResource(SyncAPIResource):
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
         source_policy: Optional[SourcePolicy] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         task_spec: Optional[TaskSpecParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -90,6 +92,11 @@ class TaskRunResource(SyncAPIResource):
 
               This policy governs which sources are allowed/disallowed in results.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           task_spec: Specification for a task.
 
               Auto output schemas can be specified by setting `output_schema={"type":"auto"}`.
@@ -113,6 +120,7 @@ class TaskRunResource(SyncAPIResource):
                     "processor": processor,
                     "metadata": metadata,
                     "source_policy": source_policy,
+                    "location": location,
                     "task_spec": task_spec,
                 },
                 task_run_create_params.TaskRunCreateParams,
@@ -230,6 +238,7 @@ class TaskRunResource(SyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Optional[OutputSchema] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -245,6 +254,7 @@ class TaskRunResource(SyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Type[OutputT],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -259,6 +269,7 @@ class TaskRunResource(SyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Optional[OutputSchema] | Type[OutputT] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -287,6 +298,11 @@ class TaskRunResource(SyncAPIResource):
           metadata: User-provided metadata stored with the run. Keys and values must be strings with
             a maximum length of 16 and 512 characters respectively.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           output: Optional output schema or pydantic type. If pydantic is provided,
             the response will have a parsed field.
 
@@ -308,6 +324,7 @@ class TaskRunResource(SyncAPIResource):
             input=input,
             processor=processor,
             metadata=metadata,
+            location=location,
             task_spec=build_task_spec_param(output, input),
             extra_headers=extra_headers,
             extra_query=extra_query,
@@ -352,6 +369,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
         source_policy: Optional[SourcePolicy] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         task_spec: Optional[TaskSpecParam] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -379,6 +397,11 @@ class AsyncTaskRunResource(AsyncAPIResource):
 
               This policy governs which sources are allowed/disallowed in results.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           task_spec: Specification for a task.
 
               Auto output schemas can be specified by setting `output_schema={"type":"auto"}`.
@@ -402,6 +425,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
                     "processor": processor,
                     "metadata": metadata,
                     "source_policy": source_policy,
+                    "location": location,
                     "task_spec": task_spec,
                 },
                 task_run_create_params.TaskRunCreateParams,
@@ -521,6 +545,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Optional[OutputSchema] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -534,6 +559,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Type[OutputT],
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -546,6 +572,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
         input: Union[str, Dict[str, object]],
         processor: str,
         metadata: Optional[Dict[str, Union[str, float, bool]]] | Omit = omit,
+        location: Optional[LocationParam] | Omit = omit,
         output: Optional[OutputSchema] | Type[OutputT] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -574,6 +601,11 @@ class AsyncTaskRunResource(AsyncAPIResource):
           metadata: User-provided metadata stored with the run. Keys and values must be strings with
             a maximum length of 16 and 512 characters respectively.
 
+          location: Geographic location information for the task run.
+
+              Location tags provide context about the geographic location associated with
+              the task run. This can help with location-specific processing, filtering, or routing.
+
           output: Optional output schema or pydantic type. If pydantic is provided,
             the response will have a parsed field.
 
@@ -595,6 +627,7 @@ class AsyncTaskRunResource(AsyncAPIResource):
             input=input,
             processor=processor,
             metadata=metadata,
+            location=location,
             task_spec=build_task_spec_param(output, input),
             extra_headers=extra_headers,
             extra_query=extra_query,

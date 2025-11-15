@@ -8,6 +8,7 @@ from pydantic import Field as FieldInfo
 from .._models import BaseModel
 from .shared.warning import Warning
 from .shared.error_object import ErrorObject
+from .shared.location import Location
 
 __all__ = [
     "TaskRun",
@@ -42,6 +43,13 @@ class TaskRun(BaseModel):
 
     metadata: Optional[Dict[str, Union[str, float, bool]]] = None
     """User-provided metadata stored with the run."""
+
+    location: Optional[Location] = None
+    """Geographic location information associated with the task run.
+
+    Location tags provide context about the geographic location associated with
+    the task run. This can help with location-specific processing, filtering, or routing.
+    """
 
     task_group_id: Optional[str] = FieldInfo(alias="taskgroup_id", default=None)
     """ID of the taskgroup to which the run belongs."""

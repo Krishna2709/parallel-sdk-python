@@ -7,6 +7,7 @@ from ..._models import BaseModel
 from ..task_spec import TaskSpec
 from .mcp_server import McpServer
 from ..shared.source_policy import SourcePolicy
+from ..shared.location import Location
 
 __all__ = ["BetaRunInput"]
 
@@ -48,6 +49,13 @@ class BetaRunInput(BaseModel):
     """Source policy for web search results.
 
     This policy governs which sources are allowed/disallowed in results.
+    """
+
+    location: Optional[Location] = None
+    """Geographic location information for the task run.
+
+    Location tags provide context about the geographic location associated with
+    the task run. This can help with location-specific processing, filtering, or routing.
     """
 
     task_spec: Optional[TaskSpec] = None
